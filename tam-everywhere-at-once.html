@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perform at TAM · Everywhere At Once Festival 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:       #04081E;
+  --ink-mid:   #0B1235;
+  --ink-light: #131C45;
+  --gold:      #C9A227;
+  --gold-lt:   #E8C84A;
+  --cyan:      #00C8FF;
+  --purple:    #A855F7;
+  --eao-blue:  #1C3FAA;
+  --eao-blue-lt: #2F55D4;
+  --white:     #FFFFFF;
+  --cream:     #E8E4DC;
+  --muted:     #8B9BB4;
+  --border:    rgba(201,162,39,0.18);
+  --border-blue: rgba(44,85,212,0.3);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(4,8,30,0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand { display: flex; align-items: center; gap: 0.8rem; }
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.5rem; letter-spacing: 0.12em; color: var(--gold);
+}
+.nav-sep { color: rgba(201,162,39,0.3); font-size: 1.2rem; }
+.nav-eao {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem; letter-spacing: 0.1em; color: var(--cyan);
+}
+.nav-apply {
+  background: var(--gold); color: var(--ink);
+  font-weight: 700; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.5rem 1.4rem; border-radius: 2px; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-apply:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 5rem;
+  position: relative; overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(28,63,170,0.5) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 10% 80%, rgba(201,162,39,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 50% at 90% 70%, rgba(168,85,247,0.18) 0%, transparent 50%),
+    var(--ink);
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,255,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 30%, transparent 78%);
+}
+.hero-diag {
+  position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.hero-diag::before {
+  content: '';
+  position: absolute; top: -60px; right: 80px;
+  width: 2px; height: 400px;
+  background: linear-gradient(to bottom, transparent, rgba(0,200,255,0.4), transparent);
+  transform: rotate(22deg);
+}
+.hero-diag::after {
+  content: '';
+  position: absolute; bottom: -40px; left: 60px;
+  width: 1px; height: 300px;
+  background: linear-gradient(to top, transparent, rgba(201,162,39,0.35), transparent);
+  transform: rotate(22deg);
+}
+
+.hero-inner { position: relative; z-index: 2; max-width: 860px; }
+
+.hero-kicker {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: rgba(28,63,170,0.3);
+  border: 1px solid rgba(44,85,212,0.5);
+  border-radius: 100px;
+  padding: 0.35rem 1.1rem;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1.8rem;
+  animation: fadeUp 0.7s ease both;
+}
+.kicker-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(1.5)} }
+
+.hero-pre {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.6rem;
+  animation: fadeUp 0.7s 0.05s ease both;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 11vw, 8.5rem);
+  line-height: 0.9; letter-spacing: 0.02em; color: var(--white);
+  margin-bottom: 0.4rem;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-title .blue { color: var(--cyan); }
+
+.hero-festival-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 6vw, 4.5rem);
+  letter-spacing: 0.05em; color: var(--white);
+  border-top: 2px solid rgba(28,63,170,0.4);
+  border-bottom: 2px solid rgba(28,63,170,0.4);
+  padding: 0.3rem 0; margin: 0.8rem auto;
+  display: inline-block;
+  animation: fadeUp 0.7s 0.15s ease both;
+}
+.hero-festival-name span { color: var(--cyan); }
+
+.hero-lottery {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.8rem;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-body {
+  font-size: clamp(1rem, 2.5vw, 1.25rem); font-weight: 300;
+  color: rgba(232,228,220,0.85); max-width: 600px; margin: 0 auto 2.5rem;
+  line-height: 1.65;
+  animation: fadeUp 0.7s 0.25s ease both;
+}
+.hero-body strong { font-weight: 700; color: var(--white); }
+
+.hero-actions {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  margin-bottom: 3rem;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+.btn-gold {
+  display: inline-block; background: var(--gold); color: var(--ink);
+  font-family: 'DM Sans', sans-serif; font-weight: 700;
+  font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.9rem 2.4rem; border-radius: 2px; border: none; cursor: pointer;
+  text-decoration: none; transition: all 0.2s;
+  position: relative; overflow: hidden;
+}
+.btn-gold::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transform: translateX(-100%); transition: transform 0.4s;
+}
+.btn-gold:hover { background: var(--gold-lt); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,162,39,0.3); }
+.btn-gold:hover::after { transform: translateX(100%); }
+
+.btn-outline {
+  display: inline-block;
+  border: 1px solid rgba(0,200,255,0.4); color: var(--cyan);
+  font-family: 'DM Sans', sans-serif; font-weight: 500;
+  font-size: 1rem; padding: 0.9rem 2.4rem; border-radius: 2px;
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-outline:hover { background: rgba(0,200,255,0.08); border-color: var(--cyan); transform: translateY(-2px); }
+
+.hero-dates {
+  display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.35s ease both;
+}
+.hero-date-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.85rem; color: var(--muted);
+}
+.date-pip {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+}
+.hero-scroll {
+  position: absolute; bottom: 1.8rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+  animation: bob 2s ease-in-out infinite;
+}
+.scroll-bar { width: 1px; height: 38px; background: linear-gradient(to bottom, var(--gold), transparent); }
+@keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(5px)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SHARED ── */
+section { padding: 6rem 1.5rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.container-md { max-width: 800px; margin: 0 auto; }
+.section-label {
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 0.7rem;
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1; letter-spacing: 0.02em; color: var(--white); margin-bottom: 1rem;
+}
+.section-title .gold { color: var(--gold); }
+.section-title .blue { color: var(--cyan); }
+.divider { width: 56px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--cyan)); border-radius: 2px; margin: 1.2rem 0; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── FESTIVAL STRIP ── */
+.festival-strip {
+  background: var(--eao-blue);
+  padding: 2rem 1.5rem;
+  border-top: 1px solid rgba(44,85,212,0.5);
+  border-bottom: 1px solid rgba(44,85,212,0.5);
+}
+.festival-strip-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.festival-strip-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2.2rem; letter-spacing: 0.05em; color: var(--white);
+}
+.festival-strip-title span { color: var(--cyan); }
+.festival-strip-tagline { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 0.2rem; }
+.festival-strip-stats {
+  display: flex; gap: 2.5rem; flex-wrap: wrap;
+}
+.strip-stat { text-align: center; }
+.strip-stat-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem; color: var(--gold); line-height: 1;
+}
+.strip-stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.1em; }
+
+/* ── ABOUT ── */
+.about-section { background: var(--ink); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+}
+@media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+.about-body p { color: var(--muted); font-size: 0.95rem; line-height: 1.8; margin-bottom: 1.1rem; }
+.about-body p strong { color: var(--cream); }
+.about-body p em { font-style: italic; color: var(--cream); }
+
+.quote-block {
+  border-left: 3px solid var(--eao-blue-lt);
+  padding: 1rem 0 1rem 1.4rem;
+  margin: 1.5rem 0;
+}
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 1rem; color: var(--cream); line-height: 1.65;
+}
+.quote-attr { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; letter-spacing: 0.06em; }
+
+.fact-list { list-style: none; margin-top: 1.5rem; }
+.fact-list li {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 0.9rem; color: var(--muted);
+}
+.fact-list li:last-child { border-bottom: none; }
+.fact-list li strong { color: var(--cream); }
+.fact-pip {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--cyan);
+  flex-shrink: 0; margin-top: 0.5rem;
+}
+
+/* ── WHAT WE OFFER ── */
+.offer-section {
+  background: var(--ink-mid);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.offer-header { text-align: center; margin-bottom: 3.5rem; }
+.offer-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+}
+@media (max-width: 900px) { .offer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 580px) { .offer-grid { grid-template-columns: 1fr; } }
+
+.offer-card {
+  background: var(--ink-light);
+  border: 1px solid var(--border);
+  border-radius: 3px; padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.offer-card:hover { transform: translateY(-4px); border-color: rgba(201,162,39,0.4); }
+.offer-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan));
+}
+.offer-icon {
+  font-size: 1.8rem; font-family: serif; color: var(--gold);
+  opacity: 0.75; margin-bottom: 1rem; display: block;
+}
+.offer-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem; letter-spacing: 0.06em; color: var(--white); margin-bottom: 0.5rem;
+}
+.offer-body { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+/* ── PARTNERS ── */
+.partner-strip {
+  background: var(--ink); border-top: 1px solid var(--border);
+  padding: 2.5rem 1.5rem; text-align: center;
+}
+.partner-label {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 1.5rem;
+}
+.partners { display: flex; justify-content: center; align-items: center; gap: 2.5rem; flex-wrap: wrap; }
+.partner {
+  font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em;
+  color: rgba(232,228,220,0.5); transition: color 0.2s;
+}
+.partner:hover { color: var(--cream); }
+.partner.main { color: var(--gold); opacity: 1; font-size: 1.5rem; }
+
+/* ── APPLICATION FORM ── */
+.apply-section {
+  background: var(--ink-mid);
+  border-top: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+.apply-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(28,63,170,0.12) 0%, transparent 55%);
+  pointer-events: none;
+}
+.apply-header { text-align: center; margin-bottom: 3rem; position: relative; z-index: 1; }
+.apply-header p { color: var(--muted); font-size: 0.95rem; max-width: 540px; margin: 0 auto; }
+
+.form-card {
+  background: var(--ink-light);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 3rem;
+  position: relative; z-index: 1;
+  max-width: 860px; margin: 0 auto;
+}
+.form-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--cyan), var(--purple));
+  border-radius: 4px 4px 0 0;
+}
+@media (max-width: 680px) { .form-card { padding: 2rem 1.5rem; } }
+
+.form-section-title {
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: 1.2rem; margin-top: 0;
+}
+.form-divider {
+  height: 1px; background: rgba(255,255,255,0.06); margin: 2rem 0;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-group { margin-bottom: 1.1rem; }
+.form-group label {
+  display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 0.4rem;
+}
+.form-group label .req { color: var(--gold); }
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  background: rgba(4,8,30,0.75);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px; color: var(--cream);
+  font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+  padding: 0.65rem 0.9rem; outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none; appearance: none;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(139,155,180,0.4); }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: rgba(201,162,39,0.6);
+  background: rgba(4,8,30,0.95);
+}
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 4.5L11 1' stroke='%238B9BB4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.9rem center; padding-right: 2.5rem; cursor: pointer;
+}
+.form-group select option { background: #0B1235; color: var(--cream); }
+.form-group textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+
+.form-hint { font-size: 0.75rem; color: rgba(139,155,180,0.6); margin-top: 0.3rem; }
+
+.checkbox-group { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.checkbox-item {
+  display: flex; align-items: center; gap: 0.4rem;
+  background: rgba(4,8,30,0.5); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px; padding: 0.45rem 0.8rem; cursor: pointer;
+  font-size: 0.82rem; color: var(--muted);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  user-select: none;
+}
+.checkbox-item input[type="checkbox"] { display: none; }
+.checkbox-item.selected {
+  border-color: rgba(201,162,39,0.5); color: var(--gold);
+  background: rgba(201,162,39,0.08);
+}
+
+.char-count { font-size: 0.72rem; color: var(--muted); text-align: right; margin-top: 0.2rem; }
+
+.form-submit-row { margin-top: 2rem; }
+.form-submit {
+  width: 100%; background: var(--gold); color: var(--ink);
+  font-family: 'DM Sans', sans-serif; font-weight: 700;
+  font-size: 1rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 1rem 2rem; border: none; border-radius: 2px; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.form-submit:hover { background: var(--gold-lt); transform: translateY(-1px); }
+.form-submit:active { transform: scale(0.99); }
+
+.form-terms {
+  font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 1rem; line-height: 1.6;
+}
+
+/* ── SUCCESS ── */
+.form-success {
+  display: none; text-align: center; padding: 4rem 2rem;
+}
+.success-icon {
+  font-family: serif; font-size: 3rem; color: var(--gold); margin-bottom: 1.2rem; display: block;
+}
+.success-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3rem; letter-spacing: 0.06em; color: var(--white); margin-bottom: 0.6rem;
+}
+.success-body { font-size: 0.95rem; color: var(--muted); max-width: 400px; margin: 0 auto; line-height: 1.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--ink-mid); border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem; text-align: center;
+}
+.footer-logos {
+  display: flex; justify-content: center; align-items: center; gap: 1.5rem;
+  flex-wrap: wrap; margin-bottom: 1.2rem;
+}
+.footer-logo-tam {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem; letter-spacing: 0.12em; color: var(--gold);
+}
+.footer-x { color: rgba(201,162,39,0.3); font-size: 1rem; }
+.footer-logo-eao {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1rem; letter-spacing: 0.08em; color: var(--cyan);
+}
+.footer-address { font-size: 0.82rem; color: var(--muted); }
+.footer-copy { margin-top: 1.2rem; font-size: 0.72rem; color: rgba(139,155,180,0.4); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">TAM</div>
+    <div class="nav-sep">×</div>
+    <div class="nav-eao">Everywhere At Once</div>
+  </div>
+  <button onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})" class="nav-apply">Apply to Perform</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-diag"></div>
+  <div class="hero-inner">
+    <div class="hero-kicker"><div class="kicker-dot"></div>Performer Applications Now Open</div>
+    <p class="hero-pre">Temple of Art & Music · Elephant & Castle</p>
+    <h1 class="hero-title">
+      Play the <span class="gold">Biggest</span><br>
+      Festival <span class="blue">in the UK</span>
+    </h1>
+    <div class="hero-festival-name">Everywhere <span>At Once</span></div>
+    <p class="hero-lottery">Powered by The National Lottery · In partnership with Music Venue Trust</p>
+    <p class="hero-body">
+      TAM is part of the UK's most ambitious grassroots music event —
+      hundreds of venues, one extraordinary weekend.
+      <strong>Apply now to perform at TAM during Everywhere At Once 2026.</strong>
+    </p>
+    <div class="hero-actions">
+      <button onclick="document.getElementById('apply').scrollIntoView({behavior:'smooth'})" class="btn-gold">Apply to Perform</button>
+      <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" class="btn-outline">Learn More ↓</button>
+    </div>
+    <div class="hero-dates">
+      <div class="hero-date-item"><div class="date-pip"></div>26–28 June 2026</div>
+      <div class="hero-date-item"><div class="date-pip"></div>Glastonbury Weekend</div>
+      <div class="hero-date-item"><div class="date-pip"></div>TAM · Elephant & Castle</div>
+      <div class="hero-date-item"><div class="date-pip"></div>Free to Apply</div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div><span>Scroll</span></div>
+</section>
+
+<!-- FESTIVAL STRIP -->
+<div class="festival-strip">
+  <div class="festival-strip-inner">
+    <div>
+      <div class="festival-strip-title">Everywhere <span>At Once</span> 2026</div>
+      <div class="festival-strip-tagline">The festival on your doorstep · No tent required</div>
+    </div>
+    <div class="festival-strip-stats">
+      <div class="strip-stat"><div class="strip-stat-num">100s</div><div class="strip-stat-label">Venues UK-wide</div></div>
+      <div class="strip-stat"><div class="strip-stat-num">3</div><div class="strip-stat-label">Days of music</div></div>
+      <div class="strip-stat"><div class="strip-stat-num">26–28</div><div class="strip-stat-label">June 2026</div></div>
+      <div class="strip-stat"><div class="strip-stat-num" style="color:var(--cyan)">Live</div><div class="strip-stat-label">Applications open</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="section-label">About the Festival</div>
+        <h2 class="section-title">Not a Field.<br>A <span class="gold">Movement.</span></h2>
+        <div class="divider"></div>
+        <div class="about-body">
+          <p>Taking place over what would have been the Glastonbury Festival weekend — <strong>26 to 28 June 2026</strong> — Everywhere At Once unites hundreds of grassroots venues from <strong>Inverness to Penzance</strong> for one extraordinary weekend of live music.</p>
+          <p>This is not a festival in a field. Forget the trek, the traffic, and the campsites. This is live music in the <strong>intimate rooms that have launched generations of musicians</strong> — on your high street, in your neighbourhood, in the spaces communities rely on.</p>
+          <p>Presented by <strong>The National Lottery</strong> and <strong>Music Venue Trust</strong>, the festival is delivered in partnership with Save Our Scene and the Association of Independent Promoters.</p>
+        </div>
+        <div class="quote-block">
+          <p class="quote-text">"Live music doesn't just happen in major cities or festival fields — it happens on our high streets, in our towns, and in the spaces communities rely on."</p>
+          <p class="quote-attr">— Mark Davyd, CEO, Music Venue Trust</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="section-label">Performing at TAM</div>
+        <h2 class="section-title">Your <span class="blue">Stage.</span><br>Your Moment.</h2>
+        <div class="divider" style="background: linear-gradient(90deg, var(--cyan), var(--purple));"></div>
+        <div class="about-body">
+          <p>TAM — the Temple of Art & Music in Elephant & Castle — is one of London's most vibrant grassroots venues and a confirmed participant in Everywhere At Once 2026.</p>
+          <p>We're looking for <strong>musicians, bands, solo artists, DJs, and performers of all genres</strong> to join our curated programme across the festival weekend. Whether you're an emerging local talent or a touring act, TAM wants to be part of your story.</p>
+        </div>
+        <ul class="fact-list">
+          <li><div class="fact-pip"></div><strong>All genres welcome</strong> — from jazz to grime, folk to electronic</li>
+          <li><div class="fact-pip"></div><strong>Solo artists and full bands</strong> — all act sizes considered</li>
+          <li><div class="fact-pip"></div><strong>Professional sound and lighting</strong> rig provided</li>
+          <li><div class="fact-pip"></div><strong>Exposure to national audience</strong> through the Everywhere At Once network</li>
+          <li><div class="fact-pip"></div><strong>Charity partnerships</strong> — War Child, Nordoff & Robbins, Help Musicians UK</li>
+          <li><div class="fact-pip"></div><strong>Free to apply</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE OFFER -->
+<section class="offer-section">
+  <div class="container">
+    <div class="offer-header reveal">
+      <div class="section-label">What You Get</div>
+      <h2 class="section-title">More Than <span class="gold">a Gig</span></h2>
+      <p style="color:var(--muted); max-width:480px; margin: 0.8rem auto 0; font-size:0.95rem;">Performing at Everywhere At Once puts you inside a national moment for UK grassroots music.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="offer-card reveal">
+        <span class="offer-icon">♪</span>
+        <div class="offer-title">Real Stage, Real Crowd</div>
+        <p class="offer-body">Perform at TAM — a professional venue with full sound, lighting and a live audience in the heart of South London.</p>
+      </div>
+      <div class="offer-card reveal">
+        <span class="offer-icon">♫</span>
+        <div class="offer-title">National Exposure</div>
+        <p class="offer-body">Your performance sits within a nationally co-ordinated festival backed by The National Lottery and Music Venue Trust — real visibility for your music.</p>
+      </div>
+      <div class="offer-card reveal">
+        <span class="offer-icon">♩</span>
+        <div class="offer-title">Curated Programme</div>
+        <p class="offer-body">Be part of a handpicked, diverse lineup alongside major artists, touring acts, and the most exciting emerging talent in the UK.</p>
+      </div>
+      <div class="offer-card reveal">
+        <span class="offer-icon">♬</span>
+        <div class="offer-title">Community Impact</div>
+        <p class="offer-body">Every performance directly supports TAM and the wider grassroots music ecosystem — you're not just playing, you're preserving the venues that matter.</p>
+      </div>
+      <div class="offer-card reveal">
+        <span class="offer-icon">♪</span>
+        <div class="offer-title">Charity Partners</div>
+        <p class="offer-body">The festival supports War Child, Nordoff & Robbins, Help Musicians UK, and Teenage Cancer Trust. Your performance is part of something bigger.</p>
+      </div>
+      <div class="offer-card reveal">
+        <span class="offer-icon">♫</span>
+        <div class="offer-title">TAM Network</div>
+        <p class="offer-body">Strong performers may be invited into ongoing TAM programming, the TOM mentorship pathway, and future showcase opportunities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partner-strip">
+  <div class="partner-label">Festival Partners</div>
+  <div class="partners">
+    <div class="partner main">TAM</div>
+    <div class="partner">Music Venue Trust</div>
+    <div class="partner">The National Lottery</div>
+    <div class="partner">Save Our Scene</div>
+    <div class="partner">AIP</div>
+    <div class="partner">War Child</div>
+    <div class="partner">Help Musicians</div>
+    <div class="partner">Teenage Cancer Trust</div>
+  </div>
+</div>
+
+<!-- APPLICATION FORM -->
+<section class="apply-section" id="apply">
+  <div class="container-md">
+    <div class="apply-header reveal">
+      <div class="section-label">Performer Application</div>
+      <h2 class="section-title">Apply to <span class="gold">Perform</span></h2>
+      <div class="divider" style="margin: 1rem auto;"></div>
+      <p>Tell us about yourself and your music. We'll review every application and be in touch to confirm your slot. Applications close 31st May 2026.</p>
+    </div>
+
+    <div class="form-card reveal" id="form-wrap">
+
+      <!-- FORM -->
+      <form id="apply-form" onsubmit="handleSubmit(event)" novalidate>
+
+        <!-- SECTION 1: ARTIST INFO -->
+        <div class="form-section-title">About You & Your Act</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Artist / Band Name <span class="req">*</span></label>
+            <input type="text" name="artist_name" placeholder="Your performance name" required>
+          </div>
+          <div class="form-group">
+            <label>Contact Name <span class="req">*</span></label>
+            <input type="text" name="contact_name" placeholder="Your full name" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email Address <span class="req">*</span></label>
+            <input type="email" name="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" name="phone" placeholder="+44 ...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Act Type <span class="req">*</span></label>
+            <select name="act_type" required>
+              <option value="" disabled selected>Select type</option>
+              <option>Solo Artist</option>
+              <option>Duo</option>
+              <option>Band (3–5 members)</option>
+              <option>Band (6+ members)</option>
+              <option>DJ</option>
+              <option>Spoken Word / Poet</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Number of Performers</label>
+            <input type="number" name="num_performers" placeholder="e.g. 4" min="1" max="20">
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- SECTION 2: MUSIC INFO -->
+        <div class="form-section-title">Your Music</div>
+        <div class="form-group">
+          <label>Genre(s) <span class="req">*</span></label>
+          <div class="checkbox-group" id="genre-group">
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Pop">Pop</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Rock">Rock</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="R&B / Soul">R&B / Soul</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Hip-Hop / Grime">Hip-Hop / Grime</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Electronic / Dance">Electronic / Dance</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Folk / Acoustic">Folk / Acoustic</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Jazz / Blues">Jazz / Blues</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Classical / Orchestral">Classical / Orchestral</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="World Music">World Music</label>
+            <label class="checkbox-item" onclick="toggleCheck(this)"><input type="checkbox" name="genre" value="Other">Other</label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Set Length <span class="req">*</span></label>
+            <select name="set_length" required>
+              <option value="" disabled selected>Select length</option>
+              <option>20 minutes</option>
+              <option>30 minutes</option>
+              <option>45 minutes</option>
+              <option>60 minutes</option>
+              <option>90 minutes</option>
+              <option>Flexible / Open to discussion</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Day(s)</label>
+            <select name="preferred_day">
+              <option value="" disabled selected>Select preference</option>
+              <option>Friday 26th June</option>
+              <option>Saturday 27th June</option>
+              <option>Sunday 28th June</option>
+              <option>Any day — flexible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Artist Bio <span class="req">*</span></label>
+          <textarea name="bio" id="bio-field" placeholder="Tell us about your music, your journey, and what makes your performance unique. 100–300 words." maxlength="1500" oninput="updateCount(this,'bio-count')"></textarea>
+          <div class="char-count"><span id="bio-count">0</span> / 1500</div>
+          <p class="form-hint">This helps our curators understand your sound and stage presence.</p>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- SECTION 3: LINKS & EXPERIENCE -->
+        <div class="form-section-title">Links & Experience</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Website or EPK</label>
+            <input type="url" name="website" placeholder="https://yourwebsite.com">
+          </div>
+          <div class="form-group">
+            <label>Spotify / Apple Music</label>
+            <input type="url" name="streaming" placeholder="https://open.spotify.com/...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Instagram</label>
+            <input type="text" name="instagram" placeholder="@yourhandle">
+          </div>
+          <div class="form-group">
+            <label>YouTube / SoundCloud</label>
+            <input type="url" name="video" placeholder="Link to a live performance">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Previous Performance Experience</label>
+          <textarea name="experience" placeholder="Notable venues, festivals, or tours you've performed at. Keep it brief." style="min-height:80px;"></textarea>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- SECTION 4: TECHNICAL -->
+        <div class="form-section-title">Technical Requirements</div>
+        <div class="form-group">
+          <label>Stage & Technical Requirements</label>
+          <textarea name="technical" placeholder="List any specific equipment, backline, or technical needs. TAM provides full PA, monitors, and basic backline." style="min-height:80px;"></textarea>
+          <p class="form-hint">TAM provides professional PA, stage monitors, a full drum kit, bass amp, and guitar amp. Please list anything additional.</p>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Do you require sound check?</label>
+            <select name="soundcheck">
+              <option value="" disabled selected>Select</option>
+              <option>Yes — essential</option>
+              <option>Yes — if possible</option>
+              <option>No — not needed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Have you performed at TAM before?</label>
+            <select name="prev_tam">
+              <option value="" disabled selected>Select</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-divider"></div>
+
+        <!-- SECTION 5: ANYTHING ELSE -->
+        <div class="form-section-title">Final Note</div>
+        <div class="form-group">
+          <label>Anything else you'd like us to know?</label>
+          <textarea name="extra" placeholder="Any additional context, availability notes, or reasons why TAM's Everywhere At Once stage is right for you." style="min-height:80px;"></textarea>
+        </div>
+
+        <div class="form-submit-row">
+          <button type="submit" class="form-submit">Submit Application ↗</button>
+        </div>
+        <p class="form-terms">
+          By submitting you agree to TAM contacting you about your application. We review all applications and aim to respond within 14 days. Applications close 31st May 2026.
+        </p>
+      </form>
+
+      <!-- SUCCESS STATE -->
+      <div class="form-success" id="form-success">
+        <span class="success-icon">♬</span>
+        <h3 class="success-title">Application Received</h3>
+        <p class="success-body">Thank you! We'll review your application and be in touch within 14 days. Start here. Be part of something everywhere.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logos">
+    <div class="footer-logo-tam">TAM</div>
+    <div class="footer-x">×</div>
+    <div class="footer-logo-eao">Everywhere At Once 2026</div>
+  </div>
+  <div class="footer-address">Temple of Art & Music · Elephant & Castle · London</div>
+  <div class="footer-copy">Powered by The National Lottery · In partnership with Music Venue Trust, Save Our Scene & AIP · 26–28 June 2026</div>
+</footer>
+
+<script>
+  /* Scroll reveal */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const siblings = e.target.closest('.offer-grid, .about-grid');
+        const delay = siblings ? Array.from(siblings.children).indexOf(e.target) * 100 : 0;
+        setTimeout(() => e.target.classList.add('visible'), delay);
+        io.unobserve(e.target);
+      }
+    });
+
+  /* ── IMPORTANT: paste your Apps Script Web App URL here after deploying ── */
+  const SCRIPT_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+
+  /* Form submit */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const form = document.getElementById('apply-form');
+    const success = document.getElementById('form-success');
+    const submitBtn = form.querySelector('.form-submit');
+
+    /* Validation */
+    const required = form.querySelectorAll('[required]');
+    let valid = true;
+    let firstInvalid = null;
+    required.forEach(field => {
+      field.style.borderColor = '';
+      if (!field.value.trim()) {
+        field.style.borderColor = 'rgba(226,75,74,0.7)';
+        if (!firstInvalid) firstInvalid = field;
+        valid = false;
+      }
+    });
+    if (!valid) {
+      firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    /* Collect data — handle multi-select checkboxes */
+    const data = new FormData(form);
+    const payload = {};
+    for (let [k, v] of data.entries()) {
+      if (payload[k]) {
+        payload[k] = [].concat(payload[k], v);
+      } else {
+        payload[k] = v;
+      }
+    }
+
+    /* Loading state */
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    submitBtn.style.opacity = '0.7';
+
+    /* POST to Google Apps Script */
+    fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      form.style.display = 'none';
+      success.style.display = 'block';
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    })
+    .catch(err => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Application';
+      submitBtn.style.opacity = '1';
+      alert('Something went wrong. Please try again or email us directly.');
+      console.error('Submission error:', err);
+    });
+  }
+</script>
+</body>
+</html>
